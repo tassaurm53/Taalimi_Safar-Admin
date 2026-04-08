@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css"> 
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Panel</h3>
+        </div>
+        <ul class="nav-links">
+            <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <a href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            </li>
+            <li><a href="#"><i class="fas fa-book"></i> Courses</a></li>
+            <li><a href="#"><i class="fas fa-graduation-cap"></i> Scholarships</a></li>
+            <li><a href="#"><i class="fas fa-user-friends"></i> Users</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-nav">
+            <div class="user-info">
+                <span><i class="fas fa-user-circle"></i> {{ request.user.username }}</span>
+                <button class="btn-role">Admin</button>
+                <a href="{% url 'logout' %}" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </header>
+
+        <section class="content-wrapper">
+            {% block content %}
+            {% endblock %}
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="page-title"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+
+<div class="welcome-card">
+    <h2>Welcome back, {{ request.user.username }}! 👋</h2>
+    <p>You are logged in as <strong>Admin</strong></p>
+</div>
+
+<div class="stats-grid">
+    <div class="card card-blue">
+        <div class="card-body">
+            <div>
+                <p>Total Courses</p>
+                <h3>{{ total_courses }}</h3>
+            </div>
+            <i class="fas fa-book-open icon-bg"></i>
+        </div>
+        <a href="#" class="card-footer">View Courses &rarr;</a>
+    </div>
+
+    <div class="card card-pink">
+        <div class="card-body">
+            <div>
+                <p>Total Scholarships</p>
+                <h3>{{ total_scholarships }}</h3>
+            </div>
+            <i class="fas fa-award icon-bg"></i>
+        </div>
+        <a href="#" class="card-footer">View Scholarships &rarr;</a>
+    </div>
+
+    <div class="card card-teal">
+        <div class="card-header">Quick Actions</div>
+        <div class="card-actions">
+            <button class="action-btn"><i class="fas fa-plus-circle"></i> Add Course</button>
+            <button class="action-btn"><i class="fas fa-plus-circle"></i> Add Scholarship</button>
+        </div>
+    </div>
+</div>
+
+<div class="activity-section">
+    <div class="activity-header"><i class="fas fa-clock"></i> Recent Activity</div>
+    <div class="activity-body">
+        <p><i class="fas fa-info-circle"></i> Your recent updates will appear here.</p>
+    </div>
+</div>
+{% endblock %}
